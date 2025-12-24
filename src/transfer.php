@@ -14,13 +14,13 @@ $toUser = trim($_POST['to_user'] ?? '');
 $password = trim($_POST['password'] ?? '');
 $captcha = trim($_POST['captcha'] ?? '');
 $amount = (float)($_POST['amount'] ?? 0);
-$captcha_disabled = ($_POST['captcha_disabled'] ?? '0') === '1';  // 是否用户主动关闭
 
-// 情况1：用户明确关闭了验证码（通过 captcha_disabled=1）
-if ($captcha_disabled) {
-    // 允许跳过验证码（用户主动选择低安全模式）
+$user_prefers_no_captcha = $_SESSION['prefer_no_captcha'] ?? false;  // 默认需要校验
+
+if ($user_prefers_no_captcha) {
+    // 用户之前选择关闭 → 允许跳过验证码
 } else {
-    // 情况2：用户没有关闭滑块 → 必须提供正确验证码
+    // 用户选择开启 → 必须提供正确验证码
     if ($captcha === '' || !isset($_SESSION['captcha_code']) || $captcha !== $_SESSION['captcha_code']) {
         echo json_encode(["success" => false, "message" => "验证码错误或未填写"]);
         exit;

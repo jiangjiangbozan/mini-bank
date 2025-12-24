@@ -29,9 +29,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 try {
                     $token = bin2hex(random_bytes(32));
                 } catch (RandomException $e) {
-                    // 1. 记录异常日志
-                    error_log('生成记住我Token失败：' . $e->getMessage() . ' | 行号：' . $e->getLine());
-                    // 2. 兜底生成Token（避免token为空，保障功能可用）
                     $token = bin2hex(openssl_random_pseudo_bytes(32));
                 }
                 setcookie('remember_token', $token, [

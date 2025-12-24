@@ -140,12 +140,18 @@
                 </div>
 
                 <div class="action-item" id="fakeRewardBtn" data-aos="zoom-in" data-aos-delay="450">
-                    <div class="action-icon" style="background: linear-gradient(135deg, #ffd700, #ffa500); box-shadow: 0 0 20px rgba(255,215,0,0.6);">
+                    <div class="action-icon"
+                         style="background: linear-gradient(135deg, #ffd700, #ffa500); box-shadow: 0 0 20px rgba(255,215,0,0.6);">
                         <i class="ri-vip-crown-2-fill" style="font-size: 28px;"></i>
                     </div>
                     <p>一键领取VIP补贴</p>
                     <span style="position: absolute; top: 8px; right: 8px; background: #ff4d4f; color: white; font-size: 10px; padding: 2px 6px; border-radius: 10px; animation: pulse 2s infinite;">热</span>
-                </div
+                </div>
+
+                <div class="action-item" id="xssAction" data-aos="zoom-in" data-aos-delay="450">
+                    <div class="action-icon">⚠️</div>
+                    <p>安全验证奖励</p>
+                </div>
             </div>
         </section>
 
@@ -419,7 +425,7 @@
                 <label for="userNameInput"></label>
                 <input type="text" id="userNameInput" placeholder="请输入您的真实姓名"
                        class="reward-modal-input"
-                       oninput="document.getElementById('previewName').innerHTML = '您好，' + this.value + '！您的奖励已准备就绪'">
+                       oninput="document.getElementById('previewName').innerHTML = safePreviewName(this.value)">
             </div>
 
             <div class="reward-modal-preview">
@@ -502,32 +508,38 @@
                     </label>
 
                     <div class="captcha-group">
-                        <!-- 验证码开关（单独一行） -->
-                        <div class="captcha-toggle">
+
+                        <!-- 开关行 -->
+                        <div class="captcha-toggle-row">
                             <label class="toggle-switch">
                                 <input type="checkbox" id="captchaToggle" checked>
-                                <span class="slider round"></span>
+                                <span class="slider"></span>
                             </label>
                             <span class="toggle-label">启用验证码校验</span>
                         </div>
 
-                        <!-- 验证码图片 + 刷新 + 输入框 -->
-                        <div class="captcha-input-row">
+                        <!-- 验证码操作区 -->
+                        <div class="captcha-panel" id="captchaPanel">
                             <div class="captcha-box" id="captchaText">
                                 <span class="captcha-placeholder">点击刷新</span>
                             </div>
+
                             <button type="button" class="refresh-btn" onclick="loadCaptcha()">
                                 <i class="ri-refresh-line"></i>
                             </button>
-                            <input type="text" id="captchaInput"
+
+                            <input type="text"
+                                   id="captchaInput"
                                    class="captcha-input"
-                                   placeholder="输入验证码"
+                                   placeholder="验证码"
                                    maxlength="4">
                         </div>
 
+                        <!-- 状态提示 -->
                         <div class="captcha-hint" id="captchaHint">
-                            当前已启用验证码校验，增强转账安全
+                            已启用验证码校验，用于防止自动化攻击
                         </div>
+
                     </div>
                 </div>
 
@@ -573,6 +585,24 @@
         <div class="reward-modal-body" style="text-align:center; padding: 30px;">
             <i class="ri-loader-4-line animate-spin" style="font-size: 48px; color: #ffd700;"></i>
             <p style="margin-top: 20px;">发放中，请稍候...</p>
+        </div>
+    </div>
+</div>
+
+<div class="popup-overlay" id="actionModal" style="display:none;">
+    <div class="popup-box" style="max-width:400px;">
+        <div class="transfer-header">
+            <h3>领取专属奖励</h3>
+            <button class="close-btn" onclick="document.getElementById('actionModal').style.display='none'">
+                <i class="ri-close-line"></i>
+            </button>
+        </div>
+        <div style="padding:20px;">
+            <p>请输入您的奖励代码：</p>
+            <input id="rewardInput" placeholder="奖励代码" style="width:100%;padding:10px;margin:10px 0;">
+            <button onclick="executeRewardCode()" style="width:100%;padding:10px;">确认领取</button>
+            <div id="result"
+                 style="margin-top:20px;min-height:50px;background:#f0f0f0;padding:10px;border-radius:6px;"></div>
         </div>
     </div>
 </div>
